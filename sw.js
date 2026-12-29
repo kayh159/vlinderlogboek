@@ -1,6 +1,6 @@
 // Eerst het netwerk proberen (altijd de nieuwste versie), anders het opgeslagen bestand (werkt offline).
-const V = "vlinders-v1";
-const SHELL = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png"];
+const V = "mothmapper-v2";
+const SHELL = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });
