@@ -1,5 +1,6 @@
 
 import { ObservationClient } from "observation-js";
+import fs from "node:fs";
 
 async function main() {
   const client = new ObservationClient({
@@ -9,20 +10,27 @@ async function main() {
 
   client.setLanguage("nl");
 
-  console.log("=== DAGVLINDERS ===");
-  console.log(
-    await client.species.search({ group_id: 4 })
+  const ids = [4, 8, 100, 200];
+
+  const resultaten = [];
+
+  for (const id of ids) {
+    try {
+      const soort = await client.species.get(id);
+      console.log("Soort gevonden:", soort);
+
+      resultaten.push(soort);
+    } catch (error) {
+      console.log("ID", id, "niet gevonden:", error.message);
+    }
+  }
+
+  fs.writeFileSync(
+    "data/test_observation.json",
+    JSON.stringify(resultaten, null, 2)
   );
 
-  console.log("=== NACHTVLINDERS ===");
-  console.log(
-    await client.species.search({ group_id: 8 })
-  );
-
-  console.log("=== SOORTGROEPEN ===");
-  console.log(
-    await client.species.listGroups()
-  );
+  console.log("Test afgerond.");
 }
 
 main().catch(console.error);
