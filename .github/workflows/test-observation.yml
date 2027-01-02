@@ -1,24 +1,40 @@
+
 name: Test observation-js
+
 on:
   workflow_dispatch:
+
 permissions:
   contents: write
+
 jobs:
   test:
     runs-on: ubuntu-latest
+
     env:
       UIT: data/test_observation.json
+
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
+
       - name: Bibliotheek installeren
         run: npm install --no-save observation-js@2 esbuild
-      - name: Samenvoegen (observation-js 2.0.1 start niet in gewone Node)
+
+      - name: Resultaatbestand voorbereiden
+        run: |
+          mkdir -p data
+          touch data/test_observation.json
+
+      - name: Samenvoegen
         run: npx esbuild scripts/test_observation.mjs --bundle --platform=node --format=esm --outfile=/tmp/test.mjs
+
       - name: Openbare onderdelen testen
         run: node /tmp/test.mjs
+
       - name: Resultaat opslaan
         if: always()
         run: |
