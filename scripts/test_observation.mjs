@@ -2,6 +2,9 @@
 import { ObservationClient } from "observation-js";
 import fs from "node:fs";
 
+const wacht = ms =>
+  new Promise(resolve => setTimeout(resolve, ms));
+
 async function main() {
   const client = new ObservationClient({
     platform: "org",
@@ -16,46 +19,80 @@ async function main() {
     lijst => [4, 8].includes(lijst.species_group)
   );
 
-  console.log("Aantal vlinderlijsten:", vlinderlijsten.length);
+  const alleSoorten = new Map();
+  const fouten = [];
 
-  const resultaten = [];
+  console.log("Vlinderlijsten gevonden:", vlinderlijsten.length);
 
-  // Test één dagvlinderlijst en één nachtvlinderlijst.
-  for (const groep of [4, 8]) {
-    const lijst = vlinderlijsten.find(
-      item => item.species_group === groep
-    );
+  for (let i = 0; i < vlinderlijsten.length; i++) {
+    const lijst = vlinderlijsten[i];
 
-    if (!lijst) continue;
+    try {
+      console.log(
+        `Lijst ${i + 1}/${vlinderlijsten.length}:`,
+        lijst.id
+      );
 
-    console.log("Ophalen lijst:", lijst.id);
+      const data =
+        await client.regionSpeciesLists.getSpecies(lijst.id);
 
-    const soorten =
-      await client.regionSpeciesLists.getSpecies(lijst.id);
+      const soorten = Array.isArray(data)
+        ? data
+        : data.results || [];
 
-    console.log("Groep:", groep);
-    console.log("Resultaat:", JSON.stringify(soorten, null, 2));
+      for (const soort of soorten) {
+        const id = soort.species;
 
-    resultaten.push({
-      lijst_id: lijst.id,
-      regio_id: lijst.region,
-      soortgroep: groep,
-      soorten
-    });
+        if (!alleSoorten.has(id)) {
+          alleSoorten.set(id, {
+            ...soort,
+            regio_lijsten: []
+          });
+        }
+
+        alleSoorten.get(id).regio_lijsten.push({
+          lijst_id: lijst.id,
+          regio_id: lijst.region,
+          groep: lijst.species_group
+        });
+      }
+
+      console.log("Soorten in deze lijst:", soorten.length);
+
+      await wacht(500);
+
+    } catch (error) {
+      console.log("Fout bij lijst:", lijst.id, error.message);
+      fouten.push({
+        lijst_id: lijst.id,
+        fout: error.message
+      });
+    }
   }
 
-  fs.mkdirSync("data", { recursive: true });
+  const soorten = [...alleSoorten.values()];
+
+  const resultaat = {
+    bijgewerkt: new Date().toISOString(),
+    aantal_lijsten: vlinderlijsten.length,
+    aantal_unieke_soorten: soorten.length,
+    aantal_dagvlinders: soorten.filter(s => s.group === 4).length,
+    aantal_nachtvlinders: soorten.filter(s => s.group === 8).length,
+    aantal_fouten: fouten.length,
+    fouten,
+    soorten
+  };
 
   fs.writeFileSync(
     "data/test_observation.json",
-    JSON.stringify({
-      bijgewerkt: new Date().toISOString(),
-      aantal_vlinderlijsten: vlinderlijsten.length,
-      resultaten
-    }, null, 2)
+    JSON.stringify(resultaat, null, 2)
   );
 
-  console.log("Vlindersoorten opgeslagen!");
+  console.log("\n=== KLAAR ===");
+  console.log("Unieke soorten:", soorten.length);
+  console.log("Dagvlinders:", resultaat.aantal_dagvlinders);
+  console.log("Nachtvlinders:", resultaat.aantal_nachtvlinders);
+  console.log("Fouten:", fouten.length);
 }
 
 main().catch(error => {
