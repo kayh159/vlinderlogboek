@@ -1,96 +1,43 @@
 
 import { ObservationClient } from "observation-js";
 import fs from "node:fs";
-import path from "node:path";
 
 async function main() {
   console.log("=== TEST VLINDERWAARNEMINGEN ===");
 
-  const root = process.cwd();
+  const bestandPad = "data/exact/Deilephila_elpenor.json";
 
-  console.log("Werkmap:", root);
-
-  // Mogelijke locaties van het soortenbestand
-  const mogelijkeBestanden = [
-    "data/europese_vlinders.json",
-    "europese_vlinders.json",
-    "data/vlinders.json",
-    "vlinders.json",
-    "data/europese_vlinders_data.json"
-  ];
-
-  let bestandPad = null;
-
-  for (const bestand of mogelijkeBestanden) {
-    const volledigPad = path.join(root, bestand);
-
-    if (fs.existsSync(volledigPad)) {
-      bestandPad = volledigPad;
-      break;
-    }
+  if (!fs.existsSync(bestandPad)) {
+    throw new Error("Vlinderbestand niet gevonden: " + bestandPad);
   }
-
-  if (!bestandPad) {
-    console.log("\nGeen Europees vlinderbestand gevonden.");
-
-    console.log("\nBeschikbare JSON-bestanden:");
-
-    function zoekJson(map, diepte = 0) {
-      if (diepte > 4) return;
-
-      if (!fs.existsSync(map)) return;
-
-      for (const item of fs.readdirSync(map, {
-        withFileTypes: true
-      })) {
-        if (item.name === "node_modules" || item.name === ".git") {
-          continue;
-        }
-
-        const locatie = path.join(map, item.name);
-
-        if (item.isDirectory()) {
-          zoekJson(locatie, diepte + 1);
-        } else if (item.name.endsWith(".json")) {
-          console.log(locatie);
-        }
-      }
-    }
-
-    zoekJson(root);
-
-    throw new Error(
-      "Europees vlinderbestand ontbreekt. Controleer de bestandsnaam."
-    );
-  }
-
-  console.log("Bestand gevonden:", bestandPad);
 
   const inhoud = JSON.parse(
     fs.readFileSync(bestandPad, "utf8")
   );
 
-  // Ondersteun verschillende JSON-structuren
-  const soorten = Array.isArray(inhoud)
-    ? inhoud
-    : inhoud.soorten || inhoud.results || [];
+  console.log("Vlinderbestand geopend!");
 
-  if (soorten.length === 0) {
-    throw new Error("Geen soorten gevonden in het JSON-bestand.");
-  }
+  console.log(
+    "Structuur:",
+    Array.isArray(inhoud) ? "Array" : "Object"
+  );
 
-  console.log("Totaal soorten:", soorten.length);
+  console.log("Inhoud:", JSON.stringify(inhoud).slice(0, 1000));
 
-  const soort = soorten[0];
-
-  console.log("\nGeselecteerde soort:");
-  console.log(soort);
-
-  const soortId = soort.species || soort.id;
+  // Soort-ID bepalen
+  const soortId =
+    inhoud.species ||
+    inhoud.species_id ||
+    inhoud.id ||
+    inhoud.soort?.id;
 
   if (!soortId) {
-    throw new Error("Soort-ID ontbreekt.");
+    throw new Error(
+      "Geen soort-ID gevonden. Controleer de JSON-structuur."
+    );
   }
+
+  console.log("Soort-ID:", soortId);
 
   // Observation.org verbinden
   const client = new ObservationClient({
