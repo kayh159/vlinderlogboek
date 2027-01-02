@@ -1,58 +1,97 @@
-[
-  {
+{
+  "bijgewerkt": "2027-01-02T07:38:50.689Z",
+  "dagvlinders": {
     "id": 4,
-    "scientific_name": "Botaurus minutus",
-    "authority": "(Linnaeus, C, 1766)",
-    "name": "Woudaap",
-    "group": 1,
-    "group_name": "Vogels",
-    "status": "inheems",
-    "rarity": "vrij algemeen",
-    "type": "S",
-    "photo": "https://observation.org/media/photo/4892319.jpg",
-    "permalink": "https://observation.org/species/4/",
-    "info_text": "<p><em>Taxonomie conform <a href=\"https://www.avilist.org/checklist\">AviList: The Global Avian Checklist</a> v2026</em></p>\n<h3><a aria-hidden=\"true\" class=\"anchor\" href=\"#verspreiding\" id=\"verspreiding\" tabindex=\"-1\"></a>Verspreiding</h3>\n<ul>\n<li>Midden- en Zuid-Europa tot Siberië, en Afrika en Madagaskar</li>\n</ul>\n<h4><a aria-hidden=\"true\" class=\"anchor\" href=\"#ondersoorten\" id=\"ondersoorten\" tabindex=\"-1\"></a>Ondersoorten</h4>\n<ul>\n<li><strong>minutus</strong> - Midden- en Zuid-Europa tot Siberië; Noord-Afrika</li>\n<li><strong>payesii</strong> - Afrika ten zuiden van de Sahara</li>\n<li><strong>podiceps</strong> - Madagaskar</li>\n</ul>\n<hr/>\n<h3><a aria-hidden=\"true\" class=\"anchor\" href=\"#algemeen\" id=\"algemeen\" tabindex=\"-1\"></a>Algemeen</h3>\n<p>Het Woudaapje is de kleinste reiger van Europa, slechts iets groter dan een Merel. De soort is in Nederland behoorlijk zeldzaam, en door hun verborgen levensstijl worden ze niet vaak waargenomen. Hun opvallende roep (lijkt op een blaffende hond) wil ze nog wel eens verraden. Door recreatie en watervervuiling zijn de aantallen in Nederland schrikbarend teruggelopen. Het Woudaapje overwintert in Afrika.</p>\n"
+    "name": "Dagvlinders"
   },
-  {
+  "nachtvlinders": {
     "id": 8,
-    "scientific_name": "Platalea leucorodia",
-    "authority": "Linnaeus, C, 1758",
-    "name": "Lepelaar",
-    "group": 1,
-    "group_name": "Vogels",
-    "status": "inheems",
-    "rarity": "vrij algemeen",
-    "type": "S",
-    "photo": "https://observation.org/media/photo/25076277.jpg",
-    "permalink": "https://observation.org/species/8/",
-    "info_text": "<p><em>Taxonomie conform <a href=\"https://www.avilist.org/checklist\">AviList: The Global Avian Checklist</a> v2026</em></p>\n<h3><a aria-hidden=\"true\" class=\"anchor\" href=\"#verspreiding\" id=\"verspreiding\" tabindex=\"-1\"></a>Verspreiding</h3>\n<ul>\n<li>broedt verspreid van de Britse Eilanden oostwaarts tot Zuidoost-Rusland en het Koreaans Schiereiland, en zuidwaarts tot noordoostelijk Afrika, India en Sri Lanka; overwintert tot in Centraal-Afrika en Zuidoost-China</li>\n</ul>\n<h4><a aria-hidden=\"true\" class=\"anchor\" href=\"#ondersoorten\" id=\"ondersoorten\" tabindex=\"-1\"></a>Ondersoorten</h4>\n<ul>\n<li><strong>leucorodia</strong> - broedt van het zuidelijke Palearctisch gebied tot India; overwintert tot in Centraal-Afrika en Zuidoost-China</li>\n<li><strong>balsaci</strong> - Banc d'Arguin (voor de kust van Mauritanië)</li>\n<li><strong>archeri</strong> - kusten van de Rode Zee en Somalië</li>\n</ul>\n<hr/>\n<h3><a aria-hidden=\"true\" class=\"anchor\" href=\"#algemeen\" id=\"algemeen\" tabindex=\"-1\"></a>Algemeen</h3>\n<p>Nederland is de meest noordelijke plek in Europa waar door de lepelaar gebroed wordt. Het is een belangrijke populatie: halverwege de vorige eeuw waren de aantallen namelijk schrikbarend gedaald en ging het heel erg slecht met de lepelaar. In heel Noord-west Europa broedde de soort alleen nog maar hier in ons land. Daarnaast was tot overmaat van ramp ook het aantal broedparen laag. Waarschijnlijk had het niet veel gescheeld of de gehele Noordwest-Europese populatie was uitgestorven. Nu gaat het echter weer langzaam beter met de lepelaar in Nederland. De aantallen en ook het aantal lokaties waar gebroed wordt nemen nog steeds toe. Dit is o.a. het gevolg van een veranderde publieke opinie over de waarde van natuur en de daaruit voortvloeiende beschermingsacties (vaak met de lepelaar als belangrijk symbool). Daarnaast was het ook erg belangrijk voor het herstel van de soort dat het gebied de Oostvaardersplassen tussen Lelystad en Almere de bestemming van natuurgebied kreeg (in plaats van een vuilstort). In de uitgestrekte rietvelden van dit gebied kon in alle rust gebroed worden.</p>\n<p>Lepelaars zijn in Nederland voornamelijk grondbroeders. In grote rietvelden wordt in kolonieverband op de grond gebroed. Dat maakte de soort gevoelig voor predatie o.a. door vossen. Het is niet voor niks, dat een groot deel van onze populatie zich op de vossenvrije Waddeneilanden bevindt. In andere landen waar de lepelaar ook broedt, worden de nesten ook in bomen en struiken gebouwd. In Nederland lijkt dit nu ook vaker te gebeuren, de grote kolonies bevinden zich echter nog steeds op de grond.</p>\n<p>Lepelaars zijn prachtige opvallende vogels. Van dichtbij zijn zij onmiskenbaar door hun lange lepelvormige snavel. Van een grotere afstand kan het lastig zijn, maar meestal zijn ze wel te herkennen aan hun typische foerageergedrag: met de lange snavel wordt er door het (ondiepe) water van links naar rechts bewogen op zoek naar visjes en andere kleine waterorganismen, die op de tast gevangen worden. Ook zijn ze in rust te onderscheiden van bijvoorbeeld zilverreigers door hun meer horizontale houding (de zilverreigers hebben vaak een meer opgerichte houding). Van overige vogels door hun formaat (vrij grote vogels), witte verenkleed en hun lange poten.</p>\n<p><em>Tekst geschreven door: Wouter Teunissen</em></p>\n"
+    "name": "Nachtvlinders en micro's"
   },
-  {
-    "id": 100,
-    "scientific_name": "Pluvialis apricaria",
-    "authority": "(Linnaeus, C, 1758)",
-    "name": "Goudplevier",
-    "group": 1,
-    "group_name": "Vogels",
-    "status": "inheems",
-    "rarity": "algemeen",
-    "type": "S",
-    "photo": "https://observation.org/media/photo/1304544.jpg",
-    "permalink": "https://observation.org/species/100/",
-    "info_text": "<p><em>Taxonomie conform <a href=\"https://www.avilist.org/checklist\">AviList: The Global Avian Checklist</a> v2026</em></p>\n<h3><a aria-hidden=\"true\" class=\"anchor\" href=\"#verspreiding\" id=\"verspreiding\" tabindex=\"-1\"></a>Verspreiding</h3>\n<ul>\n<li>broedt in het binnenland van (vooral) laagarctisch gebied tot de gematigde zone van Groenland oostwaarts tot het Tajmyr-schiereiland (noord-centraal Rusland); overwintert tot in het binnenland en kustgebied van Zuid-Europa, Noord-Afrika en het Midden-Oosten</li>\n</ul>\n"
-  },
-  {
-    "id": 200,
-    "scientific_name": "Anas crecca crecca",
-    "authority": "Linnaeus, C, 1758",
-    "name": "Wintertaling ssp crecca",
-    "group": 1,
-    "group_name": "Vogels",
-    "status": "inheems",
-    "rarity": "algemeen",
-    "type": "I",
-    "photo": "https://observation.org/media/photo/19621437.jpg",
-    "permalink": "https://observation.org/species/200/",
-    "info_text": "<p><em>Taxonomie conform <a href=\"https://www.avilist.org/checklist\">AviList: The Global Avian Checklist</a> v2026</em></p>\n<h3><a aria-hidden=\"true\" class=\"anchor\" href=\"#verspreiding\" id=\"verspreiding\" tabindex=\"-1\"></a>Verspreiding</h3>\n<ul>\n<li>broedt in het Palearctisch gebied, van IJsland zuidwaarts tot Frankrijk, oostwaarts tot Oost-Siberië, en op de Aleoeten; overwintert van Zuid- en Midden-Europa oostwaarts tot Japan (Hokkaido tot de Riukiu-eilanden), zuidwaarts tot Afrika (tot Senegambia, de Centraal-Afrikaanse Republiek en Kenia), Zuid-Azië en Zuidoost-Azië</li>\n</ul>\n"
-  }
-]
+  "groepen": [
+    {
+      "id": 1,
+      "name": "Vogels"
+    },
+    {
+      "id": 2,
+      "name": "Zoogdieren"
+    },
+    {
+      "id": 3,
+      "name": "Reptielen en amfibieën"
+    },
+    {
+      "id": 4,
+      "name": "Dagvlinders"
+    },
+    {
+      "id": 5,
+      "name": "Libellen"
+    },
+    {
+      "id": 6,
+      "name": "Insecten (overig)"
+    },
+    {
+      "id": 7,
+      "name": "Mollusca (Weekdieren)"
+    },
+    {
+      "id": 8,
+      "name": "Nachtvlinders en micro's"
+    },
+    {
+      "id": 9,
+      "name": "Vissen"
+    },
+    {
+      "id": 10,
+      "name": "Planten"
+    },
+    {
+      "id": 11,
+      "name": "Paddenstoelen"
+    },
+    {
+      "id": 12,
+      "name": "Mossen en korstmossen"
+    },
+    {
+      "id": 13,
+      "name": "Geleedpotigen (overig)"
+    },
+    {
+      "id": 14,
+      "name": "Sprinkhanen en krekels"
+    },
+    {
+      "id": 15,
+      "name": "Wantsen, cicaden en plantenluizen"
+    },
+    {
+      "id": 16,
+      "name": "Kevers"
+    },
+    {
+      "id": 17,
+      "name": "Bijen, wespen en mieren"
+    },
+    {
+      "id": 18,
+      "name": "Vliegen en muggen"
+    },
+    {
+      "id": 19,
+      "name": "Algen, wieren en eencelligen"
+    },
+    {
+      "id": 20,
+      "name": "Overige ongewervelden"
+    },
+    {
+      "id": 30,
+      "name": "Verstoringen"
+    }
+  ]
+}
