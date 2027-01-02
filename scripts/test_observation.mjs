@@ -1,4 +1,3 @@
-javascript
 import { ObservationClient } from "observation-js";
 import fs from "node:fs";
 
@@ -46,7 +45,7 @@ async function main() {
 
   console.log("\nSoort zoeken...");
 
-  // Juiste zoekparameter: q (niet name)
+  // BELANGRIJK: gebruik q en niet name.
   const zoekResultaat = await client.species.search({
     q: wetenschappelijkeNaam
   });
@@ -54,7 +53,6 @@ async function main() {
   console.log("\n=== DEBUG SOORTENZOEKEN ===");
   console.log(JSON.stringify(zoekResultaat, null, 2));
 
-  // Verschillende antwoordstructuren ondersteunen
   const soorten = Array.isArray(zoekResultaat)
     ? zoekResultaat
     : Array.isArray(zoekResultaat?.results)
@@ -63,7 +61,7 @@ async function main() {
         ? zoekResultaat.data
         : [];
 
-  console.log("\nAantal gevonden soorten:", soorten.length);
+  console.log("Aantal gevonden soorten:", soorten.length);
 
   // ==========================================
   // 4. JUISTE SOORT SELECTEREN
@@ -84,7 +82,7 @@ async function main() {
     console.log(JSON.stringify(soorten, null, 2));
 
     throw new Error(
-      `Vlindersoort '${wetenschappelijkeNaam}' niet gevonden.`
+      "Vlindersoort niet gevonden: " + wetenschappelijkeNaam
     );
   }
 
@@ -104,8 +102,9 @@ async function main() {
 
   console.log("\nWaarnemingen ophalen...");
 
-  const resultaat =
-    await client.species.getObservations(soort.id);
+  const resultaat = await client.species.getObservations(
+    soort.id
+  );
 
   console.log("\n=== DEBUG API-RESULTAAT ===");
 
@@ -114,6 +113,7 @@ async function main() {
     resultaat?.count
   );
 
+  // Correcte tekstregel: geen afgebroken string.
   console.log(
     "Volgende pagina:",
     resultaat?.next || "Geen"
