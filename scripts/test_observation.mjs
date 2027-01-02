@@ -1,12 +1,20 @@
 
 import * as observation from "observation-js";
 
-console.log("Beschikbare onderdelen:");
+for (const naam of [
+  "ObservationClient",
+  "Species",
+  "Observations",
+  "Locations",
+  "Countries",
+  "Regions"
+]) {
+  const onderdeel = observation[naam];
 
-for (const [naam, onderdeel] of Object.entries(observation)) {
-  console.log(naam, typeof onderdeel);
-
-  if (typeof onderdeel === "object" && onderdeel !== null) {
-    console.log("Functies:", Object.keys(onderdeel));
-  }
+  console.log("\n--- " + naam + " ---");
+  console.log(
+    onderdeel
+      ? Object.getOwnPropertyNames(onderdeel.prototype || onderdeel)
+      : "Niet beschikbaar"
+  );
 }
