@@ -20,7 +20,7 @@ async function main() {
 
   console.log("Vlindersoort:", wetenschappelijkeNaam);
 
-  // Openbare API zonder authenticatie
+  // Observation.org verbinden
   const client = new ObservationClient({
     platform: "org",
     test: false
@@ -30,37 +30,62 @@ async function main() {
 
   console.log("\nSoort zoeken...");
 
-  // Eerst soort-ID opzoeken
+  // Soort zoeken
   const zoekResultaat = await client.species.search({
     name: wetenschappelijkeNaam
   });
 
-  const soorten = zoekResultaat.results || [];
+  console.log("\n=== DEBUG SOORTENZOEKEN ===");
+  console.log(JSON.stringify(zoekResultaat, null, 2));
 
-  const soort = soorten.find(
-    s => s.scientific_name?.toLowerCase() ===
-         wetenschappelijkeNaam.toLowerCase()
+  // Verschillende mogelijke antwoordstructuren ondersteunen
+  const soorten = Array.isArray(zoekResultaat)
+    ? zoekResultaat
+    : Array.isArray(zoekResultaat?.results)
+      ? zoekResultaat.results
+      : Array.isArray(zoekResultaat?.data)
+        ? zoekResultaat.data
+        : [];
+
+  console.log("Aantal gevonden soorten:", soorten.length);
+
+  // Wetenschappelijke naam vergelijken
+  const soort = soorten.find(s =>
+    (
+      s.scientific_name ||
+      s.scientificName ||
+      ""
+    ).toLowerCase() === wetenschappelijkeNaam.toLowerCase()
   );
 
   if (!soort) {
-    throw new Error("Vlindersoort niet gevonden.");
+    console.log("\nGevonden resultaten:");
+    console.log(JSON.stringify(soorten, null, 2));
+
+    throw new Error(
+      "Vlindersoort niet gevonden. Controleer de debug-uitvoer."
+    );
   }
 
-  console.log("Soort gevonden:", soort.scientific_name);
+  console.log("\nSoort gevonden!");
+  console.log("Wetenschappelijke naam:", soort.scientific_name);
   console.log("Soort-ID:", soort.id);
 
   console.log("\nWaarnemingen ophalen...");
 
-  // Juiste methode uit de documentatie
+  // Openbare waarnemingen ophalen
   const resultaat = await client.species.getObservations(
     soort.id
   );
 
+  console.log("\n=== API-RESULTAAT ===");
+  console.log("Totaal beschikbaar:", resultaat.count);
+
   const waarnemingen = resultaat.results || [];
 
-  console.log("Totaal beschikbaar:", resultaat.count);
   console.log("Opgehaald:", waarnemingen.length);
 
+  // Resultaten verwerken
   const overzicht = waarnemingen.map(w => ({
     id: w.id,
     soort: w.species_detail?.name,
@@ -79,6 +104,7 @@ async function main() {
     link: w.permalink
   }));
 
+  // Resultaten opslaan
   fs.mkdirSync("data", { recursive: true });
 
   fs.writeFileSync(
