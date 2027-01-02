@@ -7,32 +7,25 @@ async function main() {
     test: false
   });
 
-  console.log("=== WAARNEMINGEN ===");
-
-  const functies = [
-    "search",
-    "get",
-    "getBySpecies",
-    "getByLocation",
-    "getAroundPoint"
+  // Bekende dagvlinder uit onze soortenlijst.
+  const soorten = [
+    { id: 8, naam: "Eerste test" }
   ];
 
-  for (const naam of functies) {
-    console.log(`\n--- ${naam} ---`);
-    console.log(client.observations[naam].toString());
-  }
+  for (const soort of soorten) {
+    console.log("\nZoeken naar waarnemingen:", soort);
 
-  console.log("\n=== LOCATIES ===");
+    try {
+      const resultaat =
+        await client.observations.getBySpecies(soort.id);
 
-  for (const naam of [
-    "search",
-    "get",
-    "getSpeciesSeen",
-    "getSpeciesSeenAroundPoint",
-    "getGeoJSON"
-  ]) {
-    console.log(`\n--- ${naam} ---`);
-    console.log(client.locations[naam].toString());
+      console.log(
+        JSON.stringify(resultaat, null, 2)
+      );
+
+    } catch (error) {
+      console.log("Fout:", error.message);
+    }
   }
 }
 
