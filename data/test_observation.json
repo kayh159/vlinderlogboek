@@ -1,92 +1,17 @@
 {
-  "bijgewerkt": "2027-01-02T07:23:17.868Z",
-  "platform": "observation.org",
-  "aantal_soorten": 0,
-  "soortgroepen": [
-    {
-      "id": 1,
-      "name": "Vogels"
+  "bijgewerkt": "2027-01-02T07:27:26.024Z",
+  "groepen": {
+    "4": {
+      "count": 0,
+      "next": null,
+      "previous": null,
+      "results": []
     },
-    {
-      "id": 2,
-      "name": "Zoogdieren"
-    },
-    {
-      "id": 3,
-      "name": "Reptielen en amfibieën"
-    },
-    {
-      "id": 4,
-      "name": "Dagvlinders"
-    },
-    {
-      "id": 5,
-      "name": "Libellen"
-    },
-    {
-      "id": 6,
-      "name": "Insecten (overig)"
-    },
-    {
-      "id": 7,
-      "name": "Mollusca (Weekdieren)"
-    },
-    {
-      "id": 8,
-      "name": "Nachtvlinders en micro's"
-    },
-    {
-      "id": 9,
-      "name": "Vissen"
-    },
-    {
-      "id": 10,
-      "name": "Planten"
-    },
-    {
-      "id": 11,
-      "name": "Paddenstoelen"
-    },
-    {
-      "id": 12,
-      "name": "Mossen en korstmossen"
-    },
-    {
-      "id": 13,
-      "name": "Geleedpotigen (overig)"
-    },
-    {
-      "id": 14,
-      "name": "Sprinkhanen en krekels"
-    },
-    {
-      "id": 15,
-      "name": "Wantsen, cicaden en plantenluizen"
-    },
-    {
-      "id": 16,
-      "name": "Kevers"
-    },
-    {
-      "id": 17,
-      "name": "Bijen, wespen en mieren"
-    },
-    {
-      "id": 18,
-      "name": "Vliegen en muggen"
-    },
-    {
-      "id": 19,
-      "name": "Algen, wieren en eencelligen"
-    },
-    {
-      "id": 20,
-      "name": "Overige ongewervelden"
-    },
-    {
-      "id": 30,
-      "name": "Verstoringen"
+    "8": {
+      "count": 0,
+      "next": null,
+      "previous": null,
+      "results": []
     }
-  ],
-  "soorten": []
+  }
 }
