@@ -1,14 +1,21 @@
-
+javascript
 import { ObservationClient } from "observation-js";
 import fs from "node:fs";
 
 async function main() {
   console.log("=== TEST VLINDERWAARNEMINGEN ===");
 
+  // ==========================================
+  // 1. CONFIGURATIE
+  // ==========================================
+
   const bestandPad = "data/exact/Deilephila_elpenor.json";
+  const uitvoerPad = "data/test_observation.json";
 
   if (!fs.existsSync(bestandPad)) {
-    throw new Error("Vlinderbestand niet gevonden: " + bestandPad);
+    throw new Error(
+      "Vlinderbestand niet gevonden: " + bestandPad
+    );
   }
 
   const inhoud = JSON.parse(
@@ -20,7 +27,10 @@ async function main() {
 
   console.log("Vlindersoort:", wetenschappelijkeNaam);
 
-  // Observation.org verbinden
+  // ==========================================
+  // 2. OBSERVATION.ORG VERBINDEN
+  // ==========================================
+
   const client = new ObservationClient({
     platform: "org",
     test: false
@@ -28,17 +38,25 @@ async function main() {
 
   client.setLanguage("nl");
 
+  console.log("\nVerbinding met Observation.org ingesteld.");
+
+  // ==========================================
+  // 3. SOORT ZOEKEN
+  // ==========================================
+
   console.log("\nSoort zoeken...");
 
-  // Soort zoeken
+  // LET OP: de juiste zoekparameter is q, NIET name.
   const zoekResultaat = await client.species.search({
-    name: wetenschappelijkeNaam
+    q: wetenschappelijkeNaam
   });
 
   console.log("\n=== DEBUG SOORTENZOEKEN ===");
-  console.log(JSON.stringify(zoekResultaat, null, 2));
+  console.log(
+    JSON.stringify(zoekResultaat, null, 2)
+  );
 
-  // Verschillende mogelijke antwoordstructuren ondersteunen
+  // Verschillende antwoordstructuren ondersteunen.
   const soorten = Array.isArray(zoekResultaat)
     ? zoekResultaat
     : Array.isArray(zoekResultaat?.results)
@@ -47,80 +65,60 @@ async function main() {
         ? zoekResultaat.data
         : [];
 
-  console.log("Aantal gevonden soorten:", soorten.length);
+  console.log("\nAantal gevonden soorten:", soorten.length);
 
-  // Wetenschappelijke naam vergelijken
-  const soort = soorten.find(s =>
-    (
+  // ==========================================
+  // 4. JUISTE SOORT SELECTEREN
+  // ==========================================
+
+  const soort = soorten.find(s => {
+    const naam =
       s.scientific_name ||
       s.scientificName ||
-      ""
-    ).toLowerCase() === wetenschappelijkeNaam.toLowerCase()
-  );
+      "";
 
-  if (!soort) {
-    console.log("\nGevonden resultaten:");
-    console.log(JSON.stringify(soorten, null, 2));
+    return naam.toLowerCase() ===
+      wetenschappelijkeNaam.toLowerCase();
+  });
 
-    throw new Error(
-      "Vlindersoort niet gevonden. Controleer de debug-uitvoer."
+  // Eventueel eerste resultaat gebruiken wanneer
+  // de API een afwijkende naamstructuur retourneert.
+  if (!soort && soorten.length > 0) {
+    console.log(
+      "\nGeen exacte overeenkomst gevonden."
+    );
+
+    console.log(
+      "Beschikbare soorten:",
+      JSON.stringify(soorten, null, 2)
     );
   }
 
-  console.log("\nSoort gevonden!");
-  console.log("Wetenschappelijke naam:", soort.scientific_name);
+  if (!soort) {
+    throw new Error(
+      `Vlindersoort '${wetenschappelijkeNaam}' niet gevonden.`
+    );
+  }
+
+  console.log("\n=== SOORT GEVONDEN ===");
+  console.log(
+    "Wetenschappelijke naam:",
+    soort.scientific_name || soort.scientificName
+  );
   console.log("Soort-ID:", soort.id);
+  console.log("Nederlandse naam:", soort.name || "Onbekend");
+
+  // ==========================================
+  // 5. WAARNEMINGEN OPHALEN
+  // ==========================================
 
   console.log("\nWaarnemingen ophalen...");
 
-  // Openbare waarnemingen ophalen
-  const resultaat = await client.species.getObservations(
-    soort.id
-  );
+  const resultaat =
+    await client.species.getObservations(soort.id);
 
-  console.log("\n=== API-RESULTAAT ===");
-  console.log("Totaal beschikbaar:", resultaat.count);
-
-  const waarnemingen = resultaat.results || [];
-
-  console.log("Opgehaald:", waarnemingen.length);
-
-  // Resultaten verwerken
-  const overzicht = waarnemingen.map(w => ({
-    id: w.id,
-    soort: w.species_detail?.name,
-    wetenschappelijke_naam:
-      w.species_detail?.scientific_name,
-    datum: w.date,
-    tijd: w.time,
-    land: w.location_detail?.country_code,
-    plaats: w.location_detail?.name,
-    gps: w.point?.coordinates,
-    nauwkeurigheid: w.accuracy,
-    aantal: w.number,
-    fotos: Array.isArray(w.photos) ? w.photos : [],
-    geluiden: Array.isArray(w.sounds) ? w.sounds : [],
-    waarnemer: w.user_detail?.name,
-    link: w.permalink
-  }));
-
-  // Resultaten opslaan
-  fs.mkdirSync("data", { recursive: true });
-
-  fs.writeFileSync(
-    "data/test_observation.json",
-    JSON.stringify(overzicht, null, 2),
-    "utf8"
-  );
-
-  console.log("\n=== RESULTATEN ===");
-  console.log(JSON.stringify(overzicht, null, 2));
-
-  console.log("\n=== TEST VOLTOOID ===");
-}
-
-main().catch(error => {
-  console.error("\n=== TEST MISLUKT ===");
-  console.error(error);
-  process.exitCode = 1;
-});
+  console.log("\n=== DEBUG API-RESULTAAT ===");
+  console.log("Totaal beschikbaar:", resultaat?.count);
+  console.log(
+    "Volgende pagina:",
+    resultaat?.next || "
