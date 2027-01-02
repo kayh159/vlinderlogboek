@@ -10,27 +10,27 @@ async function main() {
 
   client.setLanguage("nl");
 
-  const ids = [4, 8, 100, 200];
+  const groepen = await client.species.listGroups();
 
-  const resultaten = [];
+  const resultaat = {
+    bijgewerkt: new Date().toISOString(),
+    dagvlinders: groepen.find(g => g.id === 4),
+    nachtvlinders: groepen.find(g => g.id === 8),
+    groepen
+  };
 
-  for (const id of ids) {
-    try {
-      const soort = await client.species.get(id);
-      console.log("Soort gevonden:", soort);
-
-      resultaten.push(soort);
-    } catch (error) {
-      console.log("ID", id, "niet gevonden:", error.message);
-    }
-  }
+  console.log("Dagvlinders:", resultaat.dagvlinders);
+  console.log("Nachtvlinders:", resultaat.nachtvlinders);
 
   fs.writeFileSync(
     "data/test_observation.json",
-    JSON.stringify(resultaten, null, 2)
+    JSON.stringify(resultaat, null, 2)
   );
 
-  console.log("Test afgerond.");
+  console.log("Groepen opgeslagen!");
 }
 
-main().catch(console.error);
+main().catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});
