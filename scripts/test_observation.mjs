@@ -1,5 +1,6 @@
 
 import { ObservationClient } from "observation-js";
+import fs from "node:fs";
 
 async function main() {
   const client = new ObservationClient({
@@ -9,24 +10,38 @@ async function main() {
 
   client.setLanguage("nl");
 
-  const tests = [
-    ["groep", { group: 4 }],
-    ["group_id", { group_id: 4 }],
-    ["groupId", { groupId: 4 }],
-    ["naam", { query: "Aglais" }],
-    ["wetenschappelijke naam", { scientific_name: "Aglais io" }]
-  ];
+  const groepen = [4, 8];
+  const resultaten = {};
 
-  for (const [naam, parameters] of tests) {
-    try {
-      const resultaat = await client.species.search(parameters);
+  for (const groep of groepen) {
+    console.log("Zoeken in groep:", groep);
 
-      console.log("\nTEST:", naam);
-      console.log(JSON.stringify(resultaat, null, 2));
-    } catch (error) {
-      console.log("\nFOUT:", naam, error.message);
-    }
+    const data = await client.species.search({
+      species_group: groep
+    });
+
+    console.log("Aantal:", data.count);
+
+    resultaten[groep] = data.results;
+
+    console.log("Eerste soorten:", data.results.slice(0, 5));
   }
+
+  fs.mkdirSync("data", { recursive: true });
+
+  fs.writeFileSync(
+    "data/test_observation.json",
+    JSON.stringify({
+      bijgewerkt: new Date().toISOString(),
+      dagvlinders: resultaten[4],
+      nachtvlinders: resultaten[8]
+    }, null, 2)
+  );
+
+  console.log("Vlinders opgeslagen!");
 }
 
-main().catch(console.error);
+main().catch(error => {
+  console.error("FOUT:", error);
+  process.exitCode = 1;
+});
