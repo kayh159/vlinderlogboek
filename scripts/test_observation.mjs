@@ -10,42 +10,30 @@ async function main() {
 
   client.setLanguage("nl");
 
-  console.log("Regionale soortenlijsten ophalen...");
+  const lijsten = await client.regionSpeciesLists.list();
 
-  const [lijsten, regioes, landen] = await Promise.all([
-    client.regionSpeciesLists.list(),
-    client.regions.list(),
-    client.countries.list()
-  ]);
+  console.log("Totaal:", lijsten.length);
+  console.log("Eerste vijf lijsten:");
 
-  const vlinderlijsten = lijsten.filter(
-    lijst => [4, 8].includes(lijst.species_group)
+  console.log(
+    JSON.stringify(lijsten.slice(0, 5), null, 2)
   );
 
-  console.log("Totaal soortenlijsten:", lijsten.length);
-  console.log("Vlinderlijsten:", vlinderlijsten.length);
-  console.log("Regio's:", regioes.length);
-  console.log("Landen:", landen.results.length);
+  console.log("Beschikbare functies:");
 
-  const resultaat = {
-    bijgewerkt: new Date().toISOString(),
-    totaal_soortenlijsten: lijsten.length,
-    vlinderlijsten,
-    regioes,
-    landen: landen.results
-  };
-
-  fs.mkdirSync("data", { recursive: true });
+  console.log(
+    Object.getOwnPropertyNames(
+      Object.getPrototypeOf(client.regionSpeciesLists)
+    )
+  );
 
   fs.writeFileSync(
     "data/test_observation.json",
-    JSON.stringify(resultaat, null, 2)
+    JSON.stringify(lijsten.slice(0, 10), null, 2)
   );
-
-  console.log("Regionale gegevens opgeslagen!");
 }
 
 main().catch(error => {
-  console.error("FOUT:", error);
+  console.error(error);
   process.exitCode = 1;
 });
