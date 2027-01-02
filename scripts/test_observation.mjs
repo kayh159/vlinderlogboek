@@ -10,32 +10,30 @@ async function main() {
 
   client.setLanguage("nl");
 
-  console.log("Verbonden met Observation.org");
+  const groepen = [4, 8];
+  const resultaten = {};
 
-  const groepen = await client.species.listGroups();
-  console.log("Soortgroepen:", groepen);
+  for (const groep of groepen) {
+    console.log("Zoeken in groep:", groep);
 
-  const soorten = await client.species.search({});
+    const data = await client.species.search({
+      group: groep
+    });
 
-  console.log("Aantal gevonden soorten:", soorten.count);
-  console.log("Eerste soorten:", soorten.results.slice(0, 10));
+    console.log("Resultaat:", data);
 
-  const resultaat = {
-    bijgewerkt: new Date().toISOString(),
-    platform: "observation.org",
-    aantal_soorten: soorten.count,
-    soortgroepen: groepen,
-    soorten: soorten.results
-  };
-
-  fs.mkdirSync("data", { recursive: true });
+    resultaten[groep] = data;
+  }
 
   fs.writeFileSync(
     "data/test_observation.json",
-    JSON.stringify(resultaat, null, 2)
+    JSON.stringify({
+      bijgewerkt: new Date().toISOString(),
+      groepen: resultaten
+    }, null, 2)
   );
 
-  console.log("Gegevens opgeslagen!");
+  console.log("Resultaten opgeslagen!");
 }
 
 main().catch(error => {
