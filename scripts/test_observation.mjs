@@ -1,6 +1,5 @@
 
 import { ObservationClient } from "observation-js";
-import fs from "node:fs";
 
 async function main() {
   const client = new ObservationClient({
@@ -10,27 +9,24 @@ async function main() {
 
   client.setLanguage("nl");
 
-  const groepen = await client.species.listGroups();
+  const tests = [
+    ["groep", { group: 4 }],
+    ["group_id", { group_id: 4 }],
+    ["groupId", { groupId: 4 }],
+    ["naam", { query: "Aglais" }],
+    ["wetenschappelijke naam", { scientific_name: "Aglais io" }]
+  ];
 
-  const resultaat = {
-    bijgewerkt: new Date().toISOString(),
-    dagvlinders: groepen.find(g => g.id === 4),
-    nachtvlinders: groepen.find(g => g.id === 8),
-    groepen
-  };
+  for (const [naam, parameters] of tests) {
+    try {
+      const resultaat = await client.species.search(parameters);
 
-  console.log("Dagvlinders:", resultaat.dagvlinders);
-  console.log("Nachtvlinders:", resultaat.nachtvlinders);
-
-  fs.writeFileSync(
-    "data/test_observation.json",
-    JSON.stringify(resultaat, null, 2)
-  );
-
-  console.log("Groepen opgeslagen!");
+      console.log("\nTEST:", naam);
+      console.log(JSON.stringify(resultaat, null, 2));
+    } catch (error) {
+      console.log("\nFOUT:", naam, error.message);
+    }
+  }
 }
 
-main().catch(error => {
-  console.error(error);
-  process.exitCode = 1;
-});
+main().catch(console.error);
