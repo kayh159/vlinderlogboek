@@ -1,39 +1,12 @@
 
-import { ObservationClient } from "observation-js";
-import fs from "node:fs";
+import * as observation from "observation-js";
 
-const client = new ObservationClient();
-client.setLanguage("nl");
+console.log("Beschikbare onderdelen:");
 
-async function main() {
-  console.log("Vlindergegevens ophalen...");
+for (const [naam, onderdeel] of Object.entries(observation)) {
+  console.log(naam, typeof onderdeel);
 
-  const soorten = await client.species.search({
-    query: "vlinder"
-  });
-
-  console.log("Gevonden soorten:", soorten.count);
-
-  const resultaat = {
-    bijgewerkt: new Date().toISOString(),
-    platform: "observation.org",
-    aantal_soorten: soorten.count,
-    soorten: soorten.results,
-    waarnemingen: []
-  };
-
-  fs.mkdirSync("data", { recursive: true });
-
-  fs.writeFileSync(
-    "data/test_observation.json",
-    JSON.stringify(resultaat, null, 2)
-  );
-
-  console.log("Resultaat opgeslagen!");
+  if (typeof onderdeel === "object" && onderdeel !== null) {
+    console.log("Functies:", Object.keys(onderdeel));
+  }
 }
-
-main().catch(error => {
-  console.error("Fout:", error);
-  process.exitCode = 1;
-});
-
